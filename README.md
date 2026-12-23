@@ -9,10 +9,11 @@ This guide is written while setting up a real machine. A step is ticked in the p
 | [1. Install ROS 2 Lyrical](#1-install-ros-2-lyrical) | ☑ |
 | [2. Set up Qt Creator](#2-set-up-qt-creator) | ☑ |
 | [3. Set up GitKraken](#3-set-up-gitkraken) | ☑ |
-| [4. Install basic tools](#4-install-basic-tools) | ☐ |
-| [5. Set up Git and GitHub](#5-set-up-git-and-github) | ☐ |
-| [6. Allow access to serial devices](#6-allow-access-to-serial-devices) | ☐ |
-| [7. Create a workspace and build a driver](#7-create-a-workspace-and-build-a-driver) | ☐ |
+| [4. Open the workspace in Qt Creator](#4-open-the-workspace-in-qt-creator) | ☐ |
+| [5. Install basic tools](#5-install-basic-tools) | ☐ |
+| [6. Set up Git and GitHub](#6-set-up-git-and-github) | ☐ |
+| [7. Allow access to serial devices](#7-allow-access-to-serial-devices) | ☐ |
+| [8. Create a workspace and build a driver](#8-create-a-workspace-and-build-a-driver) | ☐ |
 
 **Machine used for this guide:** _make, model, CPU, GPU, RAM_
 
@@ -126,7 +127,7 @@ Start Qt Creator:
 /opt/qt-creator/bin/qtcreator
 ```
 
-To check that the plugin loaded, select **New Project** on the Welcome screen. **ROS Workspace** should be listed under **Other Projects**.
+To check that the plugin loaded, select **Create Project...** on the Welcome screen. **ROS Workspace** should be listed under **Other Project**.
 
 ## 3. Set up GitKraken
 
@@ -156,18 +157,42 @@ The free Community plan works with public repositories only. Private repositorie
 
 This clones [template_pkg](https://github.com/SeawardScience/template_pkg), our starting point for new ROS 2 packages.
 
-1. On the same screen, type `template_pkg` under **Repository to clone** and select the one listed under **SeawardScience**.
-2. Select **Browse** and choose the `ros` folder in your home directory (`~/ros`). Create it first if it does not exist. The **Full path** line should end in `ros/template_pkg`.
+Each project gets its own workspace folder under `~/ros`, and repositories go in that workspace's `src` folder. Create the workspace first:
+
+```bash
+mkdir -p ~/ros/template_pkg/src
+```
+
+1. In GitKraken, on the same screen, type `template_pkg` under **Repository to clone** and select the one listed under **SeawardScience**.
+2. Select **Browse** and choose the `~/ros/template_pkg/src` folder. The **Full path** line should end in `ros/template_pkg/src/template_pkg`.
 3. Leave **Shallow Clone** and **Sparse Checkout** unchecked.
 4. Select **Clone the repo!**
 
-## 4. Install basic tools
+## 4. Open the workspace in Qt Creator
+
+1. On the Qt Creator **Welcome** screen, select **Create Project...**
+2. Select **Other Project**, then **ROS Workspace**, then **Choose...**
+3. Fill in the project details, then select **Next**:
+
+   | Field | Value |
+   | --- | --- |
+   | Name | `template_pkg` |
+   | Distribution | `/opt/ros/lyrical` |
+   | Build System | `Colcon` |
+   | Workspace Path | `~/ros/template_pkg` (use **Browse...**) |
+
+4. On the **Summary** page, set **Add to version control** to **\<None\>**. The workspace folder is not a Git repository. Only the package inside `src` is.
+5. Select **Finish**.
+
+The `template_pkg` and `template_pkg_interfaces` packages should appear in the project tree. If the tree is empty, check that the repository is at `~/ros/template_pkg/src/template_pkg`. The ROS plugin only looks for packages inside the workspace's `src` folder.
+
+## 5. Install basic tools
 
 ```bash
 sudo apt install build-essential cmake gdb git openssh-server
 ```
 
-## 5. Set up Git and GitHub
+## 6. Set up Git and GitHub
 
 Use the name and email address that should appear on your commits:
 
@@ -191,7 +216,7 @@ ssh -T git@github.com
 
 GitHub should greet you by username.
 
-## 6. Allow access to serial devices
+## 7. Allow access to serial devices
 
 Drivers for serial hardware, such as `imenco_pt`, need permission to open the port:
 
@@ -201,7 +226,7 @@ sudo usermod -aG dialout $USER
 
 Log out and back in, then check that `groups` lists `dialout`.
 
-## 7. Create a workspace and build a driver
+## 8. Create a workspace and build a driver
 
 This uses [pio36_driver](https://github.com/SeawardScience/pio36_driver) as the test, with its message packages from [roship_interfaces](https://github.com/k2oceanic/roship_interfaces).
 
