@@ -148,11 +148,18 @@ Start GitKraken from the applications menu and sign in, then connect it to GitHu
 3. Under **Organization access**, check that **SeawardScience** has a green check mark. If it has a **Grant** or **Request** button instead, select it. **Request** means an organization owner has to approve access. Do the same for any other organization whose repositories you need.
 4. Select **Authorize gitkraken**, and let the browser open GitKraken if it asks.
 
-GitKraken should no longer say **Not Connected**.
+GitKraken should now say **GitHub connected!**
 
 The free Community plan works with public repositories only. Private repositories need a paid plan.
 
-To check the connection, clone a [Seaward Science repository](https://github.com/SeawardScience) by picking it from the GitHub list in GitKraken, not by pasting its address.
+### Clone a repository
+
+This clones [template_pkg](https://github.com/SeawardScience/template_pkg), our starting point for new ROS 2 packages.
+
+1. On the same screen, type `template_pkg` under **Repository to clone** and select the one listed under **SeawardScience**.
+2. Select **Browse** and choose the folder to clone into.
+3. Leave **Shallow Clone** and **Sparse Checkout** unchecked.
+4. Select **Clone the repo!**
 
 ## 4. Install basic tools
 
