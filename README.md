@@ -8,10 +8,11 @@ This guide is written while setting up a real machine. A step is ticked in the p
 | --- | --- |
 | [1. Install ROS 2 Lyrical](#1-install-ros-2-lyrical) | ☑ |
 | [2. Set up Qt Creator](#2-set-up-qt-creator) | ☑ |
-| [3. Install basic tools](#3-install-basic-tools) | ☐ |
-| [4. Set up Git and GitHub](#4-set-up-git-and-github) | ☐ |
-| [5. Allow access to serial devices](#5-allow-access-to-serial-devices) | ☐ |
-| [6. Create a workspace and build a driver](#6-create-a-workspace-and-build-a-driver) | ☐ |
+| [3. Set up GitKraken](#3-set-up-gitkraken) | ☐ |
+| [4. Install basic tools](#4-install-basic-tools) | ☐ |
+| [5. Set up Git and GitHub](#5-set-up-git-and-github) | ☐ |
+| [6. Allow access to serial devices](#6-allow-access-to-serial-devices) | ☐ |
+| [7. Create a workspace and build a driver](#7-create-a-workspace-and-build-a-driver) | ☐ |
 
 **Machine used for this guide:** _make, model, CPU, GPU, RAM_
 
@@ -127,13 +128,34 @@ Start Qt Creator:
 
 To check that the plugin loaded, select **New Project** on the Welcome screen. **ROS Workspace** should be listed under **Other Projects**.
 
-## 3. Install basic tools
+## 3. Set up GitKraken
+
+[GitKraken Desktop](https://www.gitkraken.com/) is the Git client we use. These steps follow its [official instructions](https://help.gitkraken.com/gitkraken-desktop/how-to-install/).
+
+```bash
+wget --directory-prefix=/tmp https://release.gitkraken.com/linux/gitkraken-amd64.deb
+sudo apt install /tmp/gitkraken-amd64.deb
+```
+
+This is the package for Intel and AMD computers. For an Arm computer, get the Arm64 package from [gitkraken.com/download](https://www.gitkraken.com/download).
+
+Start GitKraken from the applications menu and sign in, then connect it to GitHub:
+
+1. Open **Preferences > Integrations** and select **GitHub**.
+2. Select **Connect to GitHub** and log in when the browser opens.
+3. Select **Open GitKraken** on the confirmation page.
+
+The free Community plan works with public repositories only. Private repositories need a paid plan.
+
+To check the connection, clone any [Seaward Science repository](https://github.com/SeawardScience).
+
+## 4. Install basic tools
 
 ```bash
 sudo apt install build-essential cmake gdb git openssh-server
 ```
 
-## 4. Set up Git and GitHub
+## 5. Set up Git and GitHub
 
 Use the name and email address that should appear on your commits:
 
@@ -157,7 +179,7 @@ ssh -T git@github.com
 
 GitHub should greet you by username.
 
-## 5. Allow access to serial devices
+## 6. Allow access to serial devices
 
 Drivers for serial hardware, such as `imenco_pt`, need permission to open the port:
 
@@ -167,7 +189,7 @@ sudo usermod -aG dialout $USER
 
 Log out and back in, then check that `groups` lists `dialout`.
 
-## 6. Create a workspace and build a driver
+## 7. Create a workspace and build a driver
 
 This uses [pio36_driver](https://github.com/SeawardScience/pio36_driver) as the test, with its message packages from [roship_interfaces](https://github.com/k2oceanic/roship_interfaces).
 
