@@ -157,7 +157,7 @@ The free Community plan works with public repositories only. Private repositorie
 This clones [template_pkg](https://github.com/SeawardScience/template_pkg), our starting point for new ROS 2 packages.
 
 1. On the same screen, type `template_pkg` under **Repository to clone** and select the one listed under **SeawardScience**.
-2. Select **Browse** and choose the folder to clone into.
+2. Select **Browse** and choose the `ros` folder in your home directory (`~/ros`). Create it first if it does not exist. The **Full path** line should end in `ros/template_pkg`.
 3. Leave **Shallow Clone** and **Sparse Checkout** unchecked.
 4. Select **Clone the repo!**
 
