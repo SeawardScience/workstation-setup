@@ -205,7 +205,8 @@ Then tell Qt Creator what to run:
    ```
 
 4. Leave the other settings as they are, and select **Edit** in the left sidebar to go back to the code.
-5. Select the green arrow at the bottom left to run the program. Its output appears in **Application Output**.
+5. Select the monitor icon above the green arrow at the bottom left. Choose **Debug** under **Build** and **Custom Executable** under **Run**.
+6. Select the green arrow to run the program. Its output appears in **Application Output**.
 
 For other packages, the program is at `install/<package>/lib/<package>/<program>` inside the workspace.
 
