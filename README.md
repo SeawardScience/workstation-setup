@@ -147,7 +147,7 @@ Start GitKraken from the applications menu and sign in, then connect it to GitHu
 
 The free Community plan works with public repositories only. Private repositories need a paid plan.
 
-To check the connection, clone any [Seaward Science repository](https://github.com/SeawardScience).
+To check the connection, clone a [Seaward Science repository](https://github.com/SeawardScience) by picking it from the GitHub list in GitKraken, not by pasting its address.
 
 ## 4. Install basic tools
 
