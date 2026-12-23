@@ -8,7 +8,7 @@ This guide is written while setting up a real machine. A step is ticked in the p
 | --- | --- |
 | [1. Install ROS 2 Lyrical](#1-install-ros-2-lyrical) | ☑ |
 | [2. Set up Qt Creator](#2-set-up-qt-creator) | ☑ |
-| [3. Set up GitKraken](#3-set-up-gitkraken) | ☐ |
+| [3. Set up GitKraken](#3-set-up-gitkraken) | ☑ |
 | [4. Install basic tools](#4-install-basic-tools) | ☐ |
 | [5. Set up Git and GitHub](#5-set-up-git-and-github) | ☐ |
 | [6. Allow access to serial devices](#6-allow-access-to-serial-devices) | ☐ |
@@ -130,14 +130,16 @@ To check that the plugin loaded, select **New Project** on the Welcome screen. *
 
 ## 3. Set up GitKraken
 
-[GitKraken Desktop](https://www.gitkraken.com/) is the Git client we use. These steps follow its [official instructions](https://help.gitkraken.com/gitkraken-desktop/how-to-install/).
+[GitKraken Desktop](https://www.gitkraken.com/) is the Git client we use. Install it from the Ubuntu store:
+
+1. Open **App Center** and search for `gitkraken`.
+2. Select the one published by the verified `gitkraken` account, then select **Install**.
+
+To install the same package from a terminal instead:
 
 ```bash
-wget --directory-prefix=/tmp https://release.gitkraken.com/linux/gitkraken-amd64.deb
-sudo apt install /tmp/gitkraken-amd64.deb
+sudo snap install gitkraken --classic
 ```
-
-This is the package for Intel and AMD computers. For an Arm computer, get the Arm64 package from [gitkraken.com/download](https://www.gitkraken.com/download).
 
 Start GitKraken from the applications menu and sign in, then connect it to GitHub:
 
