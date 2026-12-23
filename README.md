@@ -10,7 +10,7 @@ This guide is written while setting up a real machine. A step is ticked in the p
 | [2. Set up Qt Creator](#2-set-up-qt-creator) | ☑ |
 | [3. Set up GitKraken](#3-set-up-gitkraken) | ☑ |
 | [4. Open the workspace in Qt Creator](#4-open-the-workspace-in-qt-creator) | ☑ |
-| [5. Build and run from Qt Creator](#5-build-and-run-from-qt-creator) | ☐ |
+| [5. Build and run from Qt Creator](#5-build-and-run-from-qt-creator) | ☑ |
 | [6. Install basic tools](#6-install-basic-tools) | ☐ |
 | [7. Set up Git and GitHub](#7-set-up-git-and-github) | ☐ |
 | [8. Allow access to serial devices](#8-allow-access-to-serial-devices) | ☐ |
@@ -207,6 +207,17 @@ Then tell Qt Creator what to run:
 4. Leave the other settings as they are, and select **Edit** in the left sidebar to go back to the code.
 5. Select the monitor icon above the green arrow at the bottom left. Choose **Debug** under **Build** and **Custom Executable** under **Run**.
 6. Select the green arrow to run the program. Its output appears in **Application Output**.
+
+**Application Output** should show a new line every half second:
+
+```text
+[INFO] [...] [minimal_publisher]: Publishing: 'Hello, world! 0'
+[INFO] [...] [minimal_publisher]: Publishing: 'Hello, world! 1'
+```
+
+Qt Creator shows these lines in red because ROS 2 writes its log messages to the error stream. Red does not mean that something failed. Look at the level at the start of the line, such as `[INFO]` or `[ERROR]`.
+
+To stop the program, select the red square in **Application Output**.
 
 For other packages, the program is at `install/<package>/lib/<package>/<program>` inside the workspace.
 
