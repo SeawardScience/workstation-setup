@@ -102,7 +102,30 @@ The listener should print the messages that the talker sends.
 
 ## 2. Set up Qt Creator
 
-Qt Creator is the IDE we use. _This section is being written._
+Qt Creator is the IDE we use, with the [ROS plugin](https://github.com/ros-industrial/ros_qtc_plugin) from ROS-Industrial. Install both from the plugin's own release page, which is Option 1 (Debian Package) in its instructions.
+
+> **Do not install Ubuntu's `qtcreator` package.** Each plugin release works with only one major version of Qt Creator, and Ubuntu's version is older than the current plugin needs.
+
+Download the matching Qt Creator and plugin packages:
+
+```bash
+sudo apt install curl wget
+wget --directory-prefix=/tmp/qtcros $(curl -s https://api.github.com/repos/ros-industrial/ros_qtc_plugin/releases/latest | grep -E 'browser_download_url.*(qtcreator-plugin-ros.*_'$(dpkg --print-architecture)'|qtcreator-opensource-linux-('$(dpkg --print-architecture)'|'$(arch)')-*).*deb' | cut -d'"' -f 4)
+```
+
+Install them:
+
+```bash
+sudo apt install /tmp/qtcros/*{.deb,.ddeb}
+```
+
+Start Qt Creator:
+
+```bash
+/opt/qt-creator/bin/qtcreator
+```
+
+To check that the plugin loaded, select **New Project** on the Welcome screen. **ROS Workspace** should be listed under **Other Projects**.
 
 ## 3. Install basic tools
 
