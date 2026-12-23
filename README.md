@@ -157,14 +157,8 @@ The free Community plan works with public repositories only. Private repositorie
 
 This clones [template_pkg](https://github.com/SeawardScience/template_pkg), our starting point for new ROS 2 packages.
 
-Each project gets its own workspace folder under `~/ros`, and repositories go in that workspace's `src` folder. Create the workspace first:
-
-```bash
-mkdir -p ~/ros/template_pkg/src
-```
-
 1. In GitKraken, on the same screen, type `template_pkg` under **Repository to clone** and select the one listed under **SeawardScience**.
-2. Select **Browse** and choose the `~/ros/template_pkg/src` folder. The **Full path** line should end in `ros/template_pkg/src/template_pkg`.
+2. Select **Browse** and choose the `ros` folder in your home directory (`~/ros`). Create it first if it does not exist. The **Full path** line should end in `ros/template_pkg`.
 3. Leave **Shallow Clone** and **Sparse Checkout** unchecked.
 4. Select **Clone the repo!**
 
@@ -181,10 +175,8 @@ mkdir -p ~/ros/template_pkg/src
    | Build System | `Colcon` |
    | Workspace Path | `~/ros/template_pkg` (use **Browse...**) |
 
-4. On the **Summary** page, set **Add to version control** to **\<None\>**. The workspace folder is not a Git repository. Only the package inside `src` is.
+4. On the **Summary** page, check **Add to version control**. Qt Creator selects **Git**, which adds the new `template_pkg.workspace` file to the repository's changes. Select **\<None\>** to keep it out.
 5. Select **Finish**.
-
-The `template_pkg` and `template_pkg_interfaces` packages should appear in the project tree. If the tree is empty, check that the repository is at `~/ros/template_pkg/src/template_pkg`. The ROS plugin only looks for packages inside the workspace's `src` folder.
 
 ## 5. Install basic tools
 
