@@ -9,11 +9,12 @@ This guide is written while setting up a real machine. A step is ticked in the p
 | [1. Install ROS 2 Lyrical](#1-install-ros-2-lyrical) | ☑ |
 | [2. Set up Qt Creator](#2-set-up-qt-creator) | ☑ |
 | [3. Set up GitKraken](#3-set-up-gitkraken) | ☑ |
-| [4. Open the workspace in Qt Creator](#4-open-the-workspace-in-qt-creator) | ☐ |
-| [5. Install basic tools](#5-install-basic-tools) | ☐ |
-| [6. Set up Git and GitHub](#6-set-up-git-and-github) | ☐ |
-| [7. Allow access to serial devices](#7-allow-access-to-serial-devices) | ☐ |
-| [8. Create a workspace and build a driver](#8-create-a-workspace-and-build-a-driver) | ☐ |
+| [4. Open the workspace in Qt Creator](#4-open-the-workspace-in-qt-creator) | ☑ |
+| [5. Build and run from Qt Creator](#5-build-and-run-from-qt-creator) | ☐ |
+| [6. Install basic tools](#6-install-basic-tools) | ☐ |
+| [7. Set up Git and GitHub](#7-set-up-git-and-github) | ☐ |
+| [8. Allow access to serial devices](#8-allow-access-to-serial-devices) | ☐ |
+| [9. Create a workspace and build a driver](#9-create-a-workspace-and-build-a-driver) | ☐ |
 
 **Machine used for this guide:** _make, model, CPU, GPU, RAM_
 
@@ -186,13 +187,35 @@ mkdir -p ~/ros/template_ws/src
 
 The `template_pkg` and `template_pkg_interfaces` packages should appear in the project tree. If the tree shows only `template_ws.workspace`, the repository is in the wrong place. The ROS plugin lists only what is inside the workspace's `src` folder.
 
-## 5. Install basic tools
+## 5. Build and run from Qt Creator
+
+Build first, because the program you run is created by the build:
+
+1. Select the hammer button at the bottom left.
+2. Wait for the build to finish. **Compile Output** at the bottom of the window shows the result.
+
+Then tell Qt Creator what to run:
+
+1. Select **Projects** in the left sidebar, then the **Run Settings** tab.
+2. Check that **Active run configuration** is **Custom Executable**. If it is not, select **Add...** and choose it.
+3. Next to **Executable**, select **Browse...** and choose:
+
+   ```text
+   ~/ros/template_ws/install/template_pkg/lib/template_pkg/minimal_publisher
+   ```
+
+4. Leave the other settings as they are, and select **Edit** in the left sidebar to go back to the code.
+5. Select the green arrow at the bottom left to run the program. Its output appears in **Application Output**.
+
+For other packages, the program is at `install/<package>/lib/<package>/<program>` inside the workspace.
+
+## 6. Install basic tools
 
 ```bash
 sudo apt install build-essential cmake gdb git openssh-server
 ```
 
-## 6. Set up Git and GitHub
+## 7. Set up Git and GitHub
 
 Use the name and email address that should appear on your commits:
 
@@ -216,7 +239,7 @@ ssh -T git@github.com
 
 GitHub should greet you by username.
 
-## 7. Allow access to serial devices
+## 8. Allow access to serial devices
 
 Drivers for serial hardware, such as `imenco_pt`, need permission to open the port:
 
@@ -226,16 +249,16 @@ sudo usermod -aG dialout $USER
 
 Log out and back in, then check that `groups` lists `dialout`.
 
-## 8. Create a workspace and build a driver
+## 9. Create a workspace and build a driver
 
 This uses [pio36_driver](https://github.com/SeawardScience/pio36_driver) as the test, with its message packages from [roship_interfaces](https://github.com/k2oceanic/roship_interfaces).
 
 ```bash
-mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws/src
+mkdir -p ~/ros/pio36_ws/src
+cd ~/ros/pio36_ws/src
 git clone git@github.com:SeawardScience/pio36_driver.git
 git clone git@github.com:k2oceanic/roship_interfaces.git
-cd ~/ros2_ws
+cd ~/ros/pio36_ws
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --packages-up-to pio36_driver
 source install/setup.bash
