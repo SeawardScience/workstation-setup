@@ -7,7 +7,7 @@ This guide is written while setting up a real machine. A step is ticked in the p
 | Step | Works on the new computer |
 | --- | --- |
 | [1. Install ROS 2 Lyrical](#1-install-ros-2-lyrical) | ☑ |
-| [2. Set up Qt Creator](#2-set-up-qt-creator) | ☐ |
+| [2. Set up Qt Creator](#2-set-up-qt-creator) | ☑ |
 | [3. Install basic tools](#3-install-basic-tools) | ☐ |
 | [4. Set up Git and GitHub](#4-set-up-git-and-github) | ☐ |
 | [5. Allow access to serial devices](#5-allow-access-to-serial-devices) | ☐ |
