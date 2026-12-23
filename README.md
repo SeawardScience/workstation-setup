@@ -143,9 +143,12 @@ sudo snap install gitkraken --classic
 
 Start GitKraken from the applications menu and sign in, then connect it to GitHub:
 
-1. Open **Preferences > Integrations** and select **GitHub**.
-2. Select **Connect to GitHub** and log in when the browser opens.
-3. Select **Open GitKraken** on the confirmation page.
+1. Choose to clone a repository, then select **Clone from GitHub.com**.
+2. Select **Connect to GitHub**. Your browser opens a GitHub page titled **Authorize Gitkraken**.
+3. Under **Organization access**, check that **SeawardScience** has a green check mark. If it has a **Grant** or **Request** button instead, select it. **Request** means an organization owner has to approve access. Do the same for any other organization whose repositories you need.
+4. Select **Authorize gitkraken**, and let the browser open GitKraken if it asks.
+
+GitKraken should no longer say **Not Connected**.
 
 The free Community plan works with public repositories only. Private repositories need a paid plan.
 
