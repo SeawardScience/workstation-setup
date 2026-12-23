@@ -6,11 +6,12 @@ This guide is written while setting up a real machine. A step is ticked in the p
 
 | Step | Works on the new computer |
 | --- | --- |
-| [1. Install ROS 2 Lyrical](#1-install-ros-2-lyrical) | ☐ |
-| [2. Install basic tools](#2-install-basic-tools) | ☐ |
-| [3. Set up Git and GitHub](#3-set-up-git-and-github) | ☐ |
-| [4. Allow access to serial devices](#4-allow-access-to-serial-devices) | ☐ |
-| [5. Create a workspace and build a driver](#5-create-a-workspace-and-build-a-driver) | ☐ |
+| [1. Install ROS 2 Lyrical](#1-install-ros-2-lyrical) | ☑ |
+| [2. Set up Qt Creator](#2-set-up-qt-creator) | ☐ |
+| [3. Install basic tools](#3-install-basic-tools) | ☐ |
+| [4. Set up Git and GitHub](#4-set-up-git-and-github) | ☐ |
+| [5. Allow access to serial devices](#5-allow-access-to-serial-devices) | ☐ |
+| [6. Create a workspace and build a driver](#6-create-a-workspace-and-build-a-driver) | ☐ |
 
 **Machine used for this guide:** _make, model, CPU, GPU, RAM_
 
@@ -99,13 +100,17 @@ ros2 run demo_nodes_py listener
 
 The listener should print the messages that the talker sends.
 
-## 2. Install basic tools
+## 2. Set up Qt Creator
+
+Qt Creator is the IDE we use. _This section is being written._
+
+## 3. Install basic tools
 
 ```bash
 sudo apt install build-essential cmake gdb git openssh-server
 ```
 
-## 3. Set up Git and GitHub
+## 4. Set up Git and GitHub
 
 Use the name and email address that should appear on your commits:
 
@@ -129,7 +134,7 @@ ssh -T git@github.com
 
 GitHub should greet you by username.
 
-## 4. Allow access to serial devices
+## 5. Allow access to serial devices
 
 Drivers for serial hardware, such as `imenco_pt`, need permission to open the port:
 
@@ -139,7 +144,7 @@ sudo usermod -aG dialout $USER
 
 Log out and back in, then check that `groups` lists `dialout`.
 
-## 5. Create a workspace and build a driver
+## 6. Create a workspace and build a driver
 
 This uses [pio36_driver](https://github.com/SeawardScience/pio36_driver) as the test, with its message packages from [roship_interfaces](https://github.com/k2oceanic/roship_interfaces).
 
